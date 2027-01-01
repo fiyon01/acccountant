@@ -155,7 +155,7 @@ function ReadingText() {
   const [activeWord, setActiveWord] = useState(0)
   const [playing, setPlaying] = useState(true)
   const wordRefs = useRef([])
-  const wordsByParagraph = letterParagraphs.map(paragraph => paragraph.split(/(\\s+)/))
+  const wordsByParagraph = letterParagraphs.map(paragraph => paragraph.split(/(\s+)/))
   const totalWords = wordsByParagraph.reduce((total, parts) => total + parts.filter(part => part.trim()).length, 0)
 
   useEffect(() => {
@@ -186,7 +186,7 @@ function ReadingText() {
     <div className="mb-7 flex flex-wrap items-center justify-between gap-3 rounded-xl border border-ink/10 bg-[#f7f3eb] px-4 py-3">
       <div><p className="font-mono text-[9px] uppercase tracking-[.16em] text-rose">A little like song lyrics</p><p className="mt-1 text-xs text-ink/55">The words follow along. You can pause or replay them.</p></div>
       <div className="flex gap-2">
-        <button onClick={() => setPlaying(value => !value)} className="rounded-full bg-ink px-4 py-2 text-xs font-semibold text-white">{playing ? 'Pause' : activeWord >= totalWords - 1 ? 'Play again' : 'Resume'}</button>
+        <button onClick={() => { if (activeWord >= totalWords - 1) setActiveWord(0); setPlaying(value => !value) }} className="rounded-full bg-ink px-4 py-2 text-xs font-semibold text-white">{playing ? 'Pause' : activeWord >= totalWords - 1 ? 'Play again' : 'Resume'}</button>
         <button onClick={() => { setActiveWord(0); setPlaying(true) }} className="rounded-full border border-ink/20 px-4 py-2 text-xs text-ink">Restart</button>
       </div>
     </div>
