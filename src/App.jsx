@@ -189,13 +189,18 @@ function GiftBox({ gift, index, opened, onOpen }) {
           <h3 className="mt-7 font-display text-2xl italic text-ink">{gift.title}</h3>
           <span className="mt-3 font-mono text-[9px] uppercase tracking-[.17em] text-rose">Tap to unwrap</span>
         </motion.div> : <motion.div key="open" initial={{ opacity: 0, y: 12, scale: .96 }} animate={{ opacity: 1, y: 0, scale: 1 }} className="relative z-10 flex flex-col items-center">
-          <span className="text-4xl text-gold">{gift.symbol}</span>
-          <h3 className="mt-3 font-display text-2xl italic text-ink">{gift.title}</h3>
+          <div className="gift-open-scene relative mb-2 h-24 w-36">
+            <div className="absolute bottom-0 left-3 h-14 w-30 rounded-b-lg border border-[#a76f68] bg-[#d98778]"/>
+            <div className="absolute bottom-0 left-[58px] h-14 w-5 bg-[#f2d9a8]"/>
+            <div className="gift-lid absolute bottom-[48px] left-1 h-5 w-32 -rotate-12 rounded-md border border-[#a76f68] bg-[#e6a092]"/>
+            <span className="absolute -top-1 left-1/2 -translate-x-1/2 text-3xl text-gold">{gift.symbol}</span>
+          </div>
+          <h3 className="mt-1 font-display text-2xl italic text-ink">{gift.title}</h3>
           <span className="mt-3 font-mono text-[9px] uppercase tracking-[.17em] text-sage">A little something for you</span>
           <p className="mt-4 text-xs text-ink/45">Tap to close the gift</p>
         </motion.div> }
       </AnimatePresence>
-      {opened && <div className="gift-confetti pointer-events-none absolute inset-0" aria-hidden="true">{Array.from({length: 24}, (_, i) => <i key={i} style={{'--i': i}} />)}</div>}
+      {opened && <div className="gift-confetti pointer-events-none absolute inset-0" aria-hidden="true">{Array.from({length: 24}, (_, i) => <i key={i} style={{left: `${(i * 37) % 90 + 5}%`, animationDelay: `${i * 8}ms`}} />)}</div>}
     </button>
     <AnimatePresence>
       {opened && <motion.div initial={{ opacity: 0, height: 0, y: -8 }} animate={{ opacity: 1, height: 'auto', y: 0 }} exit={{ opacity: 0, height: 0, y: -8 }} className="overflow-hidden">
