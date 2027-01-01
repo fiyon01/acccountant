@@ -1,0 +1,178 @@
+import { useState } from 'react'
+import { AnimatePresence, motion } from 'framer-motion'
+import { ArrowDown, ArrowLeft, ArrowRight, ArrowUpRight, Flower2, Heart, Sparkles, Star, WandSparkles } from 'lucide-react'
+
+const cards = [
+  {
+    number: '01',
+    tag: 'A SKILL TO CALL YOUR OWN',
+    title: 'Make something. Learn something.',
+    teaser: 'A little challenge for the curious mind.',
+    backTitle: 'Turn curiosity into a real skill.',
+    body: 'Pick one useful skill and give it a proper chance: digital marketing, graphic design, video editing, web design, coding, photography or data analysis. Start with a beginner course. Practise every week. Make three small projects. Keep the best ones. Before long, you will have more than a certificate — you will have proof of what you can do.',
+    note: 'Small steps. Real work. Your own portfolio.',
+    tint: 'bg-[#e8eee5]',
+    icon: '✳',
+  },
+  {
+    number: '02',
+    tag: 'A NOTE ON COURAGE',
+    title: 'You are allowed to be new at things.',
+    teaser: 'No one starts out brilliant at everything.',
+    backTitle: 'Let the first attempt be a first attempt.',
+    body: 'Try before you feel completely ready. Get it wrong. Ask questions. Find out what happened, adjust and try again. Do not let the fear of looking inexperienced keep you from discovering what you could become good at.',
+    note: 'Confidence often follows the beginning.',
+    tint: 'bg-[#f4e5df]',
+    icon: '↗',
+  },
+  {
+    number: '03',
+    tag: 'KEEP YOUR MIND YOURS',
+    title: 'Be kind. Keep your judgement.',
+    teaser: 'The two have always belonged together.',
+    backTitle: 'Stay thoughtful, not easily swayed.',
+    body: 'Spend time with people who challenge your thinking respectfully. Ask why. Check the facts. Listen properly and change your mind when you learn something better. But never agree just to be liked. Kindness does not require you to become a people-pleaser.',
+    note: 'A warm heart and a clear mind.',
+    tint: 'bg-[#eee9d9]',
+    icon: '✧',
+  },
+]
+
+function FlowerGirl() {
+  return (
+    <svg viewBox="0 0 420 490" className="h-full w-full" role="img" aria-label="A cheerful illustrated girl holding a flower">
+      <defs>
+        <linearGradient id="skin" x1="0" y1="0" x2="1" y2="1"><stop stopColor="#e8b08c"/><stop offset="1" stopColor="#bd795e"/></linearGradient>
+        <linearGradient id="hair" x1="0" y1="0" x2="1" y2="1"><stop stopColor="#34423e"/><stop offset="1" stopColor="#1e2927"/></linearGradient>
+        <linearGradient id="cloth" x1="0" y1="0" x2="1" y2="1"><stop stopColor="#d7a98d"/><stop offset="1" stopColor="#a76f68"/></linearGradient>
+      </defs>
+      <ellipse cx="210" cy="465" rx="128" ry="15" fill="#35423a" opacity=".12"/>
+      <path d="M83 465c10-96 51-146 127-146s118 50 130 146Z" fill="url(#cloth)"/>
+      <path d="M139 465c13-70 33-111 71-111s66 42 78 111" fill="none" stroke="#f6e5d7" strokeWidth="3" opacity=".55"/>
+      <path d="M111 190c-4-92 39-148 105-148 76 0 111 57 99 151l-13 123c-7 51-43 86-88 86-51 0-88-40-93-94Z" fill="url(#hair)"/>
+      <path d="M145 160c4-65 31-99 75-99 53 0 81 39 75 101l-7 94c-4 53-31 86-70 86-42 0-68-36-72-86Z" fill="url(#skin)"/>
+      <path d="M134 164c-1-91 39-139 100-139 64 0 101 48 91 134-24-12-41-36-48-66-27 31-76 49-143 50Z" fill="url(#hair)"/>
+      <path d="M139 169c-19 20-16 58-1 75l12 10-3-68Zm165-5c19 17 17 53 2 74l-12 12 5-65Z" fill="#26332f"/>
+      <path d="M174 197c9-7 19-7 28 0m47 0c9-7 19-7 28 0" stroke="#553a32" strokeWidth="4" strokeLinecap="round" fill="none"/>
+      <path d="M181 214c6 6 14 6 20 0m54 0c6 6 14 6 20 0" stroke="#2c302d" strokeWidth="3" strokeLinecap="round" fill="none"/>
+      <path d="M226 219c-2 15-6 26-1 29 4 3 9 3 13 0" stroke="#9c6551" strokeWidth="2" fill="none" strokeLinecap="round"/>
+      <ellipse cx="167" cy="230" rx="13" ry="7" fill="#d98778" opacity=".28"/><ellipse cx="288" cy="230" rx="13" ry="7" fill="#d98778" opacity=".28"/>
+      <path d="M206 267c13 13 30 13 44 0" stroke="#9d514e" strokeWidth="3" strokeLinecap="round" fill="none"/>
+      <path d="M206 268c10 7 26 8 43-1" stroke="#fff4e8" strokeWidth="2" fill="none"/>
+      <path d="M166 321c13 25 36 39 64 39 29 0 52-15 66-41" stroke="#eac6a9" strokeWidth="5" fill="none"/>
+      <path d="M276 384c-19-19-33-39-38-59-3-12 5-18 13-9l20 23c-1-19 3-29 10-28 8 1 8 19 11 31 9-12 16-18 22-12 5 6-6 22-12 32l23 31-30 22Z" fill="url(#skin)"/>
+      <path d="M303 373c10-40 17-66 24-90" stroke="#688d70" strokeWidth="4" strokeLinecap="round" fill="none"/>
+      <path d="M326 303c-25-4-32-18-27-29 16-1 26 8 27 29Zm3-17c0-23 11-35 24-33 5 15-5 27-24 33Z" fill="#8ba985"/>
+      <g transform="translate(348 270)"><path d="M0 0c-26-16-17-36 0-31 4-22 25-22 29-3 20-6 31 14 12 27 13 18-5 33-20 19-16 14-35-2-21-12Z" fill="#e99b91"/><circle cx="15" cy="0" r="9" fill="#e9bf72"/><circle cx="12" cy="-3" r="2" fill="#9c6551"/><circle cx="19" cy="2" r="2" fill="#9c6551"/></g>
+      <path d="M127 166c-18 55-6 108 17 134-35-11-54-49-48-91 4-34 14-61 31-82Z" fill="#26332f"/>
+      <path d="M295 112c29 25 41 65 32 109-4 22-11 42-22 56 18-50 4-109-10-165Z" fill="#26332f"/>
+      <path d="M165 85c-12 14-17 34-16 55m133-65c17 14 26 35 28 59" stroke="#718075" strokeWidth="3" opacity=".45" fill="none" strokeLinecap="round"/>
+    </svg>
+  )
+}
+
+function Nav({ page, setPage }) {
+  const links = [{ id: 'home', label: 'The hello' }, { id: 'cards', label: 'Little nudges' }, { id: 'letter', label: 'A note' }]
+  return <header className="relative z-20 flex items-center justify-between border-b border-[#35423a]/10 px-5 py-5 sm:px-10 lg:px-16">
+    <button onClick={() => setPage('home')} className="flex items-center gap-2 font-display text-xl italic text-ink"><Flower2 size={19} className="text-rose" /> just because<span className="text-rose">.</span></button>
+    <nav className="flex items-center gap-1 sm:gap-3">{links.map(link => <button key={link.id} onClick={() => setPage(link.id)} className={`rounded-full px-3 py-2 text-xs transition sm:px-4 sm:text-sm ${page === link.id ? 'bg-ink text-white' : 'text-ink/65 hover:bg-[#eae5dc] hover:text-ink'}`}>{link.label}</button>)}</nav>
+  </header>
+}
+
+function Home({ onContinue }) {
+  return <motion.main initial={{ opacity: 0, y: 12 }} animate={{ opacity: 1, y: 0 }} className="relative overflow-hidden px-5 pb-16 pt-8 sm:px-10 lg:px-16">
+    <div className="pointer-events-none absolute -right-32 top-20 h-96 w-96 rounded-full bg-[#e8d9c9]/55 blur-3xl" />
+    <div className="mx-auto grid max-w-6xl items-center gap-4 lg:min-h-[calc(100svh-105px)] lg:grid-cols-[1.05fr_.95fr] lg:gap-12">
+      <div className="relative z-10 order-2 pb-8 pt-2 lg:order-1 lg:py-14">
+        <motion.div initial={{ opacity: 0, x: -14 }} animate={{ opacity: 1, x: 0 }} transition={{ delay: .12 }} className="mb-7 inline-flex items-center gap-2 rounded-full border border-[#d9c9b7] bg-white/60 px-4 py-2 text-[10px] font-medium uppercase tracking-[.2em] text-[#8c6a55]"><Sparkles size={13} /> An entirely unnecessary little surprise</motion.div>
+        <p className="mb-3 font-mono text-[10px] uppercase tracking-[.22em] text-sage">A new year. A small detour.</p>
+        <h1 className="max-w-[720px] font-display text-[clamp(3.7rem,8vw,7.2rem)] leading-[.91] tracking-[-.065em] text-ink">I made you a <span className="italic text-rose">website.</span></h1>
+        <p className="mt-7 max-w-lg text-base leading-8 text-ink/70 sm:text-lg">Yes. A whole website. Just for you, Accountant.</p>
+        <p className="mt-2 max-w-lg text-sm leading-7 text-ink/60 sm:text-base">Why? Because why not. Some things do not need a grand occasion or a sensible explanation. Sometimes a little unexpected kindness is reason enough.</p>
+        <div className="mt-9 flex flex-wrap items-center gap-4">
+          <button onClick={onContinue} className="group inline-flex items-center gap-4 rounded-full bg-ink px-6 py-4 text-sm font-semibold text-white shadow-lg shadow-ink/10 transition hover:-translate-y-1 hover:bg-[#35483e]">Alright, show me <ArrowRight size={17} className="transition group-hover:translate-x-1" /></button>
+          <span className="font-mono text-[10px] uppercase tracking-[.16em] text-ink/40">No quiz. No homework. Promise.</span>
+        </div>
+      </div>
+      <div className="relative order-1 mx-auto flex h-[330px] w-full max-w-[440px] items-end justify-center lg:order-2 lg:h-[590px] lg:max-w-none">
+        <div className="absolute left-1/2 top-[8%] aspect-square w-[82%] -translate-x-1/2 rounded-full border border-[#c89b58]/35 bg-[#eee5d8]/60" />
+        <div className="drift absolute left-1/2 top-[2%] aspect-square w-[92%] -translate-x-1/2 rounded-full border border-dashed border-[#c89b58]/35" />
+        <div className="absolute right-[10%] top-[19%] text-3xl text-gold">✳</div><div className="absolute left-[9%] top-[39%] text-xl text-rose">✦</div>
+        <div className="floaty relative z-10 h-[97%] w-[86%]"><FlowerGirl /></div>
+        <div className="absolute bottom-[9%] right-0 z-10 rotate-3 rounded-2xl border border-[#e6d9c9] bg-white/90 px-5 py-3 shadow-xl shadow-[#5b4935]/10"><p className="font-mono text-[9px] uppercase tracking-[.16em] text-[#9a826b]">The 2027 edition</p><p className="mt-1 font-display text-lg italic text-ink">A little bloom for you.</p></div>
+        <div className="absolute left-0 top-[17%] -rotate-6 font-mono text-[9px] leading-5 tracking-[.12em] text-sage">MADE WITH<br />A LITTLE THOUGHT<br />AND TOO MUCH COFFEE</div>
+      </div>
+    </div>
+    <div className="mx-auto flex max-w-6xl items-center justify-between border-t border-ink/10 pt-5 text-[9px] font-mono uppercase tracking-[.18em] text-ink/35"><span>01 / A SMALL HELLO</span><span>Made just because · 2027</span></div>
+  </motion.main>
+}
+
+function FlipCard({ card, index, flipped, onFlip }) {
+  return <motion.button initial={{ opacity: 0, y: 18 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: index * .1 }} onClick={onFlip} aria-label={`${flipped ? 'Show front of' : 'Reveal'} card ${card.number}`} aria-pressed={flipped} className="group h-[430px] w-full [perspective:1200px] sm:h-[440px]">
+    <motion.div animate={{ rotateY: flipped ? 180 : 0 }} transition={{ duration: .72, ease: [0.2, 0.7, 0.2, 1] }} className="card-preserve relative h-full w-full text-left">
+      <div className={`card-face absolute inset-0 flex flex-col justify-between overflow-hidden rounded-[1.6rem] border border-ink/10 p-6 shadow-[0_18px_50px_-30px_rgba(38,53,47,.35)] sm:p-7 ${card.tint}`}>
+        <div className="flex items-center justify-between"><span className="font-mono text-[9px] tracking-[.16em] text-ink/50">{card.number} / {card.tag}</span><span className="text-2xl text-rose">{card.icon}</span></div>
+        <div><div className="mb-6 flex h-28 items-center justify-center text-6xl text-ink/70">{index === 0 ? '✳' : index === 1 ? '↗' : '✧'}</div><h3 className="max-w-[270px] font-display text-3xl leading-[1.08] tracking-[-.03em] text-ink">{card.title}</h3><p className="mt-3 text-sm leading-6 text-ink/60">{card.teaser}</p></div>
+        <div className="flex items-center justify-between border-t border-ink/10 pt-4"><span className="font-mono text-[9px] uppercase tracking-[.16em] text-ink/50">Tap to turn over</span><span className="grid h-9 w-9 place-items-center rounded-full border border-ink/20 transition group-hover:bg-ink group-hover:text-white"><ArrowUpRight size={16}/></span></div>
+      </div>
+      <div className="card-face card-back absolute inset-0 flex flex-col justify-between overflow-hidden rounded-[1.6rem] border border-[#d6c8b7] bg-[#fffdf8] p-6 shadow-[0_18px_50px_-30px_rgba(38,53,47,.35)] sm:p-7">
+        <div className="font-mono text-[9px] tracking-[.16em] text-rose">{card.number} / A THOUGHT TO KEEP</div>
+        <div><h3 className="font-display text-[1.75rem] leading-tight tracking-[-.03em] text-ink">{card.backTitle}</h3><p className="mt-4 text-[13px] leading-[1.85] text-ink/70">{card.body}</p></div>
+        <p className="border-t border-ink/10 pt-4 font-display text-sm italic text-sage">{card.note}</p>
+      </div>
+    </motion.div>
+  </motion.button>
+}
+
+function Cards({ onBack, onOpenNote }) {
+  const [flipped, setFlipped] = useState([])
+  const toggle = (i) => setFlipped(current => current.includes(i) ? current.filter(x => x !== i) : [...current, i])
+  return <motion.main initial={{ opacity: 0, y: 12 }} animate={{ opacity: 1, y: 0 }} className="px-5 pb-20 pt-10 sm:px-10 lg:px-16">
+    <div className="mx-auto max-w-6xl">
+      <button onClick={onBack} className="mb-10 inline-flex items-center gap-2 text-xs text-ink/50 transition hover:text-rose"><ArrowLeft size={14}/> Back to the hello</button>
+      <div className="mb-10 grid gap-5 md:grid-cols-[1fr_.7fr] md:items-end"><div><p className="font-mono text-[10px] uppercase tracking-[.2em] text-rose">A few things worth carrying</p><h2 className="mt-4 font-display text-5xl leading-[.98] tracking-[-.05em] text-ink sm:text-6xl">Three little nudges.<br/><span className="italic text-sage">Your kind of year.</span></h2></div><p className="max-w-sm text-sm leading-7 text-ink/60">Turn each card over. No hidden tests, no life rules — just a few ideas that might make the year more interesting.</p></div>
+      <div className="grid gap-5 md:grid-cols-2 xl:grid-cols-3">{cards.map((card, i) => <FlipCard key={card.number} card={card} index={i} flipped={flipped.includes(i)} onFlip={() => toggle(i)} />)}</div>
+      <div className="mt-10 flex items-center justify-center gap-2 text-center font-display text-base italic text-ink/50"><Star size={14} className="text-gold"/> Take what speaks to you. Leave what doesn't. <Star size={14} className="text-gold"/></div>
+      <div className="mt-10 flex justify-end"><button onClick={onOpenNote} className="inline-flex items-center gap-3 rounded-full bg-ink px-6 py-4 text-sm font-semibold text-white transition hover:-translate-y-1">There's a note for you <ArrowRight size={16}/></button></div>
+    </div>
+  </motion.main>
+}
+
+function Letter({ onBack }) {
+  return <motion.main initial={{ opacity: 0, y: 12 }} animate={{ opacity: 1, y: 0 }} className="px-5 pb-20 pt-10 sm:px-10 lg:px-16">
+    <div className="mx-auto max-w-5xl">
+      <button onClick={onBack} className="mb-10 inline-flex items-center gap-2 text-xs text-ink/50 transition hover:text-rose"><ArrowLeft size={14}/> Back to the cards</button>
+      <div className="grid gap-8 lg:grid-cols-[.7fr_1.3fr] lg:gap-16">
+        <aside className="lg:sticky lg:top-10 lg:self-start"><p className="font-mono text-[10px] uppercase tracking-[.2em] text-rose">A note, without an agenda</p><div className="mt-5 font-display text-[8rem] leading-[.8] text-gold">“</div><h2 className="mt-4 font-display text-5xl leading-[.98] tracking-[-.05em] text-ink">A little thought for your year.</h2><p className="mt-5 text-xs leading-6 text-ink/45">No grand speech. Just a few things I hope you remember.</p></aside>
+        <article className="relative rounded-[1.7rem] border border-[#e6ddd0] bg-[#fffdf8] px-7 py-9 shadow-[0_25px_70px_-45px_rgba(38,53,47,.3)] sm:px-12 sm:py-14">
+          <div className="mb-9 flex items-center justify-between border-b border-ink/10 pb-5"><span className="font-mono text-[9px] tracking-[.18em] text-rose">FOR ACCOUNTANT</span><Flower2 size={19} className="text-sage"/></div>
+          <div className="space-y-6 font-display text-[16px] leading-[1.95] text-ink/80 sm:text-[18px]">
+            <p>I still remember how “Accountant” began. You mentioned what you hoped to become, and somehow the name stuck. It has travelled quite far from that first conversation.</p>
+            <p>For this year, I hope you choose one practical skill and really give it a chance. Digital marketing, graphic design, video editing, web design, coding or data analysis — there are so many useful things to explore. Find a good beginner course, practise consistently, make a few projects and keep your best work. You might surprise yourself with what you can create.</p>
+            <p>Do not wait until you are certain you will be good at something before you start. Be a beginner. Ask the question. Make the mistake. Learn from it and try again. That is how ability grows — not by getting everything right on the first attempt.</p>
+            <p>I hope you keep meeting people who make you think. Listen to different views, ask why, check the facts and keep your own judgement. Be open enough to learn, and grounded enough not to agree with everything just to keep the peace. Kindness is lovely; losing your voice to please everybody is not required.</p>
+            <p>And please leave room for the parts of life that do not belong on a to-do list. Laugh a lot. Try something simply because it looks fun. Make a meal you are proud of, find a new favourite song, go somewhere different, take photographs, rest. Enjoy the life you are building while you are building it.</p>
+            <p>I hope 2027 brings you good people, fresh ideas, useful skills, brave first attempts and plenty of ordinary moments that make you smile. Keep looking after yourself, Accountant. You do not have to figure everything out at once.</p>
+          </div>
+          <div className="mt-10 border-t border-ink/10 pt-7"><p className="font-display text-2xl italic text-rose">Happy New Year, Accountant.</p><p className="mt-2 text-xs text-ink/45">May the year be kind, interesting, and unmistakably yours.</p></div>
+        </article>
+      </div>
+      <div className="mt-12 flex flex-col items-center text-center"><div className="mb-4 grid h-14 w-14 place-items-center rounded-full bg-[#e8eee5] text-sage"><Heart size={21}/></div><p className="font-display text-3xl italic text-ink">And that is the whole explanation.</p><p className="mt-2 font-mono text-[9px] uppercase tracking-[.18em] text-ink/35">Because why not.</p></div>
+    </div>
+  </motion.main>
+}
+
+export default function App() {
+  const [page, setPage] = useState('home')
+  const go = (next) => { setPage(next); window.scrollTo({ top: 0, behavior: 'smooth' }) }
+  return <div className="min-h-screen overflow-hidden bg-paper text-ink">
+    <div className="grain pointer-events-none fixed inset-0 z-30 opacity-[.18]" />
+    <Nav page={page} setPage={go}/>
+    <AnimatePresence mode="wait">
+      {page === 'home' && <Home key="home" onContinue={() => go('cards')}/>}
+      {page === 'cards' && <Cards key="cards" onBack={() => go('home')} onOpenNote={() => go('letter')}/>}
+      {page === 'letter' && <Letter key="letter" onBack={() => go('cards')}/>}
+    </AnimatePresence>
+    <footer className="relative z-10 flex flex-col items-center justify-between gap-3 border-t border-ink/10 px-6 py-6 text-[9px] font-mono uppercase tracking-[.16em] text-ink/35 sm:flex-row sm:px-10 lg:px-16"><span>Made for one person. Not a big production.</span><span className="flex items-center gap-2">A little corner of the internet <Heart size={11} className="text-rose"/></span></footer>
+  </div>
+}
