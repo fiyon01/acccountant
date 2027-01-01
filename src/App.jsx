@@ -108,7 +108,7 @@ function Home({ onContinue }) {
 }
 
 function FlipCard({ card, index, flipped, onFlip }) {
-  return <motion.button initial={{ opacity: 0, y: 18 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: index * .1 }} onClick={onFlip} aria-label={`${flipped ? 'Show front of' : 'Reveal'} card ${card.number}`} aria-pressed={flipped} className="group h-[390px] w-full [perspective:1200px] sm:h-[420px]">
+  return <motion.button initial={{ opacity: 0, y: 18 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: index * .1 }} onClick={onFlip} aria-label={`${flipped ? 'Show front of' : 'Reveal'} card ${card.number}`} aria-pressed={flipped} className="group h-[430px] w-full [perspective:1200px] sm:h-[440px]">
     <motion.div animate={{ rotateY: flipped ? 180 : 0 }} transition={{ duration: .72, ease: [0.2, 0.7, 0.2, 1] }} className="card-preserve relative h-full w-full text-left">
       <div className={`card-face absolute inset-0 flex flex-col justify-between overflow-hidden rounded-[1.6rem] border border-ink/10 p-6 shadow-[0_18px_50px_-30px_rgba(38,53,47,.35)] sm:p-7 ${card.tint}`}>
         <div className="flex items-center justify-between"><span className="font-mono text-[9px] tracking-[.16em] text-ink/50">{card.number} / {card.tag}</span><span className="text-2xl text-rose">{card.icon}</span></div>
@@ -124,7 +124,7 @@ function FlipCard({ card, index, flipped, onFlip }) {
   </motion.button>
 }
 
-function Cards({ onBack }) {
+function Cards({ onBack, onOpenNote }) {
   const [flipped, setFlipped] = useState([])
   const toggle = (i) => setFlipped(current => current.includes(i) ? current.filter(x => x !== i) : [...current, i])
   return <motion.main initial={{ opacity: 0, y: 12 }} animate={{ opacity: 1, y: 0 }} className="px-5 pb-20 pt-10 sm:px-10 lg:px-16">
@@ -133,7 +133,7 @@ function Cards({ onBack }) {
       <div className="mb-10 grid gap-5 md:grid-cols-[1fr_.7fr] md:items-end"><div><p className="font-mono text-[10px] uppercase tracking-[.2em] text-rose">A few things worth carrying</p><h2 className="mt-4 font-display text-5xl leading-[.98] tracking-[-.05em] text-ink sm:text-6xl">Three little nudges.<br/><span className="italic text-sage">Your kind of year.</span></h2></div><p className="max-w-sm text-sm leading-7 text-ink/60">Turn each card over. No hidden tests, no life rules — just a few ideas that might make the year more interesting.</p></div>
       <div className="grid gap-5 md:grid-cols-2 xl:grid-cols-3">{cards.map((card, i) => <FlipCard key={card.number} card={card} index={i} flipped={flipped.includes(i)} onFlip={() => toggle(i)} />)}</div>
       <div className="mt-10 flex items-center justify-center gap-2 text-center font-display text-base italic text-ink/50"><Star size={14} className="text-gold"/> Take what speaks to you. Leave what doesn't. <Star size={14} className="text-gold"/></div>
-      <div className="mt-10 flex justify-end"><button onClick={() => window.dispatchEvent(new Event('open-note'))} className="inline-flex items-center gap-3 rounded-full bg-ink px-6 py-4 text-sm font-semibold text-white transition hover:-translate-y-1">There's a note for you <ArrowRight size={16}/></button></div>
+      <div className="mt-10 flex justify-end"><button onClick={onOpenNote} className="inline-flex items-center gap-3 rounded-full bg-ink px-6 py-4 text-sm font-semibold text-white transition hover:-translate-y-1">There's a note for you <ArrowRight size={16}/></button></div>
     </div>
   </motion.main>
 }
@@ -165,14 +165,12 @@ function Letter({ onBack }) {
 export default function App() {
   const [page, setPage] = useState('home')
   const go = (next) => { setPage(next); window.scrollTo({ top: 0, behavior: 'smooth' }) }
-  window.onopenNote = () => go('letter')
-  if (typeof window !== 'undefined') window.addEventListener('open-note', () => go('letter'), { once: true })
   return <div className="min-h-screen overflow-hidden bg-paper text-ink">
     <div className="grain pointer-events-none fixed inset-0 z-30 opacity-[.18]" />
     <Nav page={page} setPage={go}/>
     <AnimatePresence mode="wait">
       {page === 'home' && <Home key="home" onContinue={() => go('cards')}/>}
-      {page === 'cards' && <Cards key="cards" onBack={() => go('home')}/>}
+      {page === 'cards' && <Cards key="cards" onBack={() => go('home')} onOpenNote={() => go('letter')}/>}
       {page === 'letter' && <Letter key="letter" onBack={() => go('cards')}/>}
     </AnimatePresence>
     <footer className="relative z-10 flex flex-col items-center justify-between gap-3 border-t border-ink/10 px-6 py-6 text-[9px] font-mono uppercase tracking-[.16em] text-ink/35 sm:flex-row sm:px-10 lg:px-16"><span>Made for one person. Not a big production.</span><span className="flex items-center gap-2">A little corner of the internet <Heart size={11} className="text-rose"/></span></footer>
