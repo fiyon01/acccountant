@@ -72,7 +72,7 @@ function FlowerGirl() {
 }
 
 function Nav({ page, setPage }) {
-  const links = [{ id: 'home', label: 'The hello' }, { id: 'cards', label: 'Little nudges' }, { id: 'letter', label: 'A note' }]
+  const links = [{ id: 'home', label: 'The hello' }, { id: 'cards', label: 'Little nudges' }, { id: 'gifts', label: 'Little gifts' }, { id: 'letter', label: 'A note' }]
   return <header className="relative z-20 flex items-center justify-between border-b border-[#35423a]/10 px-5 py-5 sm:px-10 lg:px-16">
     <button onClick={() => setPage('home')} className="flex items-center gap-2 font-display text-xl italic text-ink"><Flower2 size={19} className="text-rose" /> just because<span className="text-rose">.</span></button>
     <nav className="flex items-center gap-1 sm:gap-3">{links.map(link => <button key={link.id} onClick={() => setPage(link.id)} className={`rounded-full px-3 py-2 text-xs transition sm:px-4 sm:text-sm ${page === link.id ? 'bg-ink text-white' : 'text-ink/65 hover:bg-[#eae5dc] hover:text-ink'}`}>{link.label}</button>)}</nav>
@@ -138,6 +138,90 @@ function Cards({ onBack, onOpenNote }) {
   </motion.main>
 }
 
+
+
+const gifts = [
+  {
+    id: 'possibility',
+    eyebrow: 'GIFT 01 · FOR YOUR CURIOUS SIDE',
+    title: 'A pocketful of possibility',
+    symbol: '✳',
+    quote: 'I dwell in Possibility —',
+    poet: 'Emily Dickinson',
+    message: 'A reminder that your world can be bigger than the options you can see today. Keep learning, keep asking questions and give yourself permission to explore paths you have not considered yet.',
+    keepsake: 'One new thing to try this year: choose a skill, make a tiny project and surprise yourself.'
+  },
+  {
+    id: 'hope',
+    eyebrow: 'GIFT 02 · FOR THE DAYS YOU DOUBT',
+    title: 'A little extra hope',
+    symbol: '☼',
+    quote: '“Hope” is the thing with feathers —',
+    poet: 'Emily Dickinson',
+    message: 'Some days will feel easy; others may test your patience. You do not need to have the whole journey figured out. Just take the next honest step, then the next.',
+    keepsake: 'Keep a small record of things you have learned, tried and overcome. It is lovely evidence of your own progress.'
+  },
+  {
+    id: 'courage',
+    eyebrow: 'GIFT 03 · FOR YOUR BRAVE SIDE',
+    title: 'A reminder to keep going',
+    symbol: '↗',
+    quote: 'To strive, to seek, to find, and not to yield.',
+    poet: 'Alfred, Lord Tennyson · Ulysses',
+    message: 'Be brave enough to begin again when plans change. Be wise enough to change direction when you need to. Persistence is not refusing to learn; it is continuing with purpose.',
+    keepsake: 'You are allowed to grow into a different version of the dream. That is not failure. That is life.'
+  }
+]
+
+function GiftBox({ gift, index, opened, onOpen }) {
+  return <motion.article initial={{ opacity:  0, y: 18 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: index * .12 }} className="relative">
+    <button type="button" onClick={onOpen} aria-expanded={opened} aria-label={opened ? `Close ${gift.title}` : `Open gift: ${gift.title}`} className="group relative flex min-h-[270px] w-full flex-col items-center justify-center overflow-hidden rounded-[1.6rem] border border-[#e2d5c5] bg-[#fffdf8] px-6 py-8 text-center shadow-[0_18px_50px_-32px_rgba(38,53,47,.35)] transition hover:-translate-y-1">
+      <span className="absolute left-5 top-5 font-mono text-[9px] tracking-[.15em] text-ink/40">{gift.eyebrow}</span>
+      <AnimatePresence mode="wait">
+        {!opened ? <motion.div key="closed" initial={{ scale: .9, opacity: 0 }} animate={{ scale: 1, opacity: 1 }} exit={{ scale: .72, opacity: 0, y: 20 }} className="flex flex-col items-center">
+          <div className="gift-bounce relative mt-5 h-28 w-32">
+            <div className="absolute bottom-0 left-2 h-[76px] w-28 rounded-b-xl border border-[#a76f68] bg-[#d98778] shadow-lg"/>
+            <div className="absolute bottom-0 left-[53px] z-10 h-[76px] w-6 bg-[#f2d9a8]"/>
+            <div className="absolute bottom-[66px] left-0 z-20 h-5 w-32 -rotate-2 rounded-md border border-[#a76f68] bg-[#e6a092]"/>
+            <div className="absolute bottom-[78px] left-[43px] z-30 h-7 w-12 rounded-t-full border-[7px] border-[#c89b58] border-b-0"/>
+            <div className="absolute bottom-[78px] left-[77px] z-30 h-7 w-12 -scale-x-100 rounded-t-full border-[7px] border-[#c89b58] border-b-0"/>
+          </div>
+          <h3 className="mt-7 font-display text-2xl italic text-ink">{gift.title}</h3>
+          <span className="mt-3 font-mono text-[9px] uppercase tracking-[.17em] text-rose">Tap to unwrap</span>
+        </motion.div> : <motion.div key="open" initial={{ opacity: 0, y: 12, scale: .96 }} animate={{ opacity: 1, y: 0, scale: 1 }} className="relative z-10 flex flex-col items-center">
+          <span className="text-4xl text-gold">{gift.symbol}</span>
+          <h3 className="mt-3 font-display text-2xl italic text-ink">{gift.title}</h3>
+          <span className="mt-3 font-mono text-[9px] uppercase tracking-[.17em] text-sage">A little something for you</span>
+          <p className="mt-4 text-xs text-ink/45">Tap to close the gift</p>
+        </motion.div> }
+      </AnimatePresence>
+      {opened && <div className="gift-confetti pointer-events-none absolute inset-0" aria-hidden="true">{Array.from({length: 24}, (_, i) => <i key={i} style={{'--i': i}} />)}</div>}
+    </button>
+    <AnimatePresence>
+      {opened && <motion.div initial={{ opacity: 0, height: 0, y: -8 }} animate={{ opacity: 1, height: 'auto', y: 0 }} exit={{ opacity: 0, height: 0, y: -8 }} className="overflow-hidden">
+        <div className="mt-3 rounded-2xl border border-[#e2d5c5] bg-[#f2eee5] p-6">
+          <p className="font-display text-xl italic leading-snug text-rose">{gift.quote}</p>
+          <p className="mt-2 font-mono text-[9px] uppercase tracking-[.16em] text-ink/40">{gift.poet}</p>
+          <p className="mt-5 text-sm leading-7 text-ink/70">{gift.message}</p>
+          <p className="mt-4 border-t border-ink/10 pt-4 text-xs leading-6 text-sage">{gift.keepsake}</p>
+        </div>
+      </motion.div>}
+    </AnimatePresence>
+  </motion.article>
+}
+
+function Gifts({ onBack, onOpenNote }) {
+  const [opened, setOpened] = useState([])
+  const toggle = id => setOpened(current => current.includes(id) ? current.filter(item => item !== id) : [...current, id])
+  return <motion.main initial={{ opacity: 0, y: 12 }} animate={{ opacity: 1, y: 0 }} className="px-5 pb-20 pt-10 sm:px-10 lg:px-16">
+    <div className="mx-auto max-w-6xl">
+      <button onClick={onBack} className="mb-10 inline-flex items-center gap-2 text-xs text-ink/50 transition hover:text-rose"><ArrowLeft size={14}/> Back to the nudges</button>
+      <div className="mb-11 max-w-2xl"><p className="font-mono text-[10px] uppercase tracking-[.2em] text-rose">A few things, wrapped up</p><h2 className="mt-4 font-display text-5xl leading-[.98] tracking-[-.05em] text-ink sm:text-6xl">Little gifts.<br/><span className="italic text-sage">No occasion required.</span></h2><p className="mt-5 max-w-xl text-sm leading-7 text-ink/60">There is nothing expensive or mysterious inside. Just a few words worth keeping. Open whichever catches your eye first.</p></div>
+      <div className="grid items-start gap-5 lg:grid-cols-3">{gifts.map((gift, index) => <GiftBox key={gift.id} gift={gift} index={index} opened={opened.includes(gift.id)} onOpen={() => toggle(gift.id)} />)}</div>
+      <div className="mt-12 flex justify-end"><button onClick={onOpenNote} className="inline-flex items-center gap-3 rounded-full bg-ink px-6 py-4 text-sm font-semibold text-white transition hover:-translate-y-1">One last note <ArrowRight size={16}/></button></div>
+    </div>
+  </motion.main>
+}
 
 const letterParagraphs = [
   'I think the story of this nickname deserves a place here. I remember you telling me that you wanted to become an accountant. Somehow, “Accountant” became the name I started calling you — and, rather amusingly, it caught on beyond that first conversation. It stayed because it always takes me back to that little glimpse of a goal you had for yourself.',
@@ -205,7 +289,7 @@ function ReadingText() {
 function Letter({ onBack }) {
   return <motion.main initial={{ opacity: 0, y: 12 }} animate={{ opacity: 1, y: 0 }} className="px-5 pb-20 pt-10 sm:px-10 lg:px-16">
     <div className="mx-auto max-w-5xl">
-      <button onClick={onBack} className="mb-10 inline-flex items-center gap-2 text-xs text-ink/50 transition hover:text-rose"><ArrowLeft size={14}/> Back to the cards</button>
+      <button onClick={onBack} className="mb-10 inline-flex items-center gap-2 text-xs text-ink/50 transition hover:text-rose"><ArrowLeft size={14}/> Back to the gifts</button>
       <div className="grid gap-8 lg:grid-cols-[.7fr_1.3fr] lg:gap-16">
         <aside className="lg:sticky lg:top-10 lg:self-start"><p className="font-mono text-[10px] uppercase tracking-[.2em] text-rose">A note, just because</p><div className="mt-5 font-display text-[8rem] leading-[.8] text-gold">“</div><h2 className="mt-4 font-display text-5xl leading-[.98] tracking-[-.05em] text-ink">For the year ahead, Accountant.</h2><p className="mt-5 text-xs leading-6 text-ink/45">A few hopes, a little encouragement, and a reminder that someone is cheering you on.</p></aside>
         <article className="relative rounded-[1.7rem] border border-[#e6ddd0] bg-[#fffdf8] px-7 py-9 shadow-[0_25px_70px_-45px_rgba(38,53,47,.3)] sm:px-12 sm:py-14">
@@ -227,7 +311,8 @@ export default function App() {
     <Nav page={page} setPage={go}/>
     <AnimatePresence mode="wait">
       {page === 'home' && <Home key="home" onContinue={() => go('cards')}/>}
-      {page === 'cards' && <Cards key="cards" onBack={() => go('home')} onOpenNote={() => go('letter')}/>}
+      {page === 'cards' && <Cards key="cards" onBack={() => go('home')} onOpenNote={() => go('gifts')}/>}
+      {page === 'gifts' && <Gifts key="gifts" onBack={() => go('cards')} onOpenNote={() => go('letter')}/>}
       {page === 'letter' && <Letter key="letter" onBack={() => go('cards')}/>}
     </AnimatePresence>
     <footer className="relative z-10 flex flex-col items-center justify-between gap-3 border-t border-ink/10 px-6 py-6 text-[9px] font-mono uppercase tracking-[.16em] text-ink/35 sm:flex-row sm:px-10 lg:px-16"><span>Made for one person. Not a big production.</span><span className="flex items-center gap-2">A little corner of the internet <Heart size={11} className="text-rose"/></span></footer>
