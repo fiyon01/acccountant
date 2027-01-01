@@ -80,30 +80,33 @@ function Nav({ page, setPage }) {
 }
 
 function Home({ onContinue }) {
-  return <motion.main initial={{ opacity: 0, y: 12 }} animate={{ opacity: 1, y: 0 }} className="relative overflow-hidden px-5 pb-16 pt-8 sm:px-10 lg:px-16">
-    <div className="pointer-events-none absolute -right-32 top-20 h-96 w-96 rounded-full bg-[#e8d9c9]/55 blur-3xl" />
-    <div className="mx-auto grid max-w-6xl items-center gap-4 lg:min-h-[calc(100svh-105px)] lg:grid-cols-[1.05fr_.95fr] lg:gap-12">
-      <div className="relative z-10 order-2 pb-8 pt-2 lg:order-1 lg:py-14">
-        <motion.div initial={{ opacity: 0, x: -14 }} animate={{ opacity: 1, x: 0 }} transition={{ delay: .12 }} className="mb-7 inline-flex items-center gap-2 rounded-full border border-[#d9c9b7] bg-white/60 px-4 py-2 text-[10px] font-medium uppercase tracking-[.2em] text-[#8c6a55]"><Sparkles size={13} /> An entirely unnecessary little surprise</motion.div>
-        <p className="mb-3 font-mono text-[10px] uppercase tracking-[.22em] text-sage">A new year. A small detour.</p>
-        <h1 className="max-w-[720px] font-display text-[clamp(3.7rem,8vw,7.2rem)] leading-[.91] tracking-[-.065em] text-ink">I made you a <span className="italic text-rose">website.</span></h1>
-        <p className="mt-7 max-w-lg text-base leading-8 text-ink/70 sm:text-lg">Yes. A whole website. Just for you, Accountant.</p>
-        <p className="mt-2 max-w-lg text-sm leading-7 text-ink/60 sm:text-base">Why? Because why not. Some things do not need a grand occasion or a sensible explanation. Sometimes a little unexpected kindness is reason enough.</p>
-        <div className="mt-9 flex flex-wrap items-center gap-4">
-          <button onClick={onContinue} className="group inline-flex items-center gap-4 rounded-full bg-ink px-6 py-4 text-sm font-semibold text-white shadow-lg shadow-ink/10 transition hover:-translate-y-1 hover:bg-[#35483e]">Alright, show me <ArrowRight size={17} className="transition group-hover:translate-x-1" /></button>
-          <span className="font-mono text-[10px] uppercase tracking-[.16em] text-ink/40">No quiz. No homework. Promise.</span>
+  return <motion.main initial={{ opacity: 0, y: 12 }} animate={{ opacity: 1, y: 0 }} className="relative isolate overflow-hidden px-5 pb-12 pt-7 sm:px-8 lg:px-12">
+    <div className="pointer-events-none absolute -right-32 top-20 -z-10 h-96 w-96 rounded-full bg-[#e8d9c9]/55 blur-3xl" />
+    <div className="mx-auto grid w-full max-w-6xl items-center gap-3 lg:min-h-[calc(100svh-105px)] lg:grid-cols-[minmax(0,1.12fr)_minmax(340px,.88fr)] lg:gap-8">
+      <div className="relative z-20 order-2 min-w-0 pb-5 pt-2 lg:order-1 lg:py-10">
+        <div className="mb-5 inline-flex max-w-full items-center gap-2 rounded-full border border-[#d9c9b7] bg-white/70 px-3 py-2 text-[9px] font-medium uppercase tracking-[.16em] text-[#8c6a55] sm:text-[10px]"><Sparkles size={13} className="shrink-0" /> A small, unexpected New Year surprise</div>
+        <p className="mb-3 font-mono text-[10px] uppercase tracking-[.2em] text-sage">The 2027 edition · made with a smile</p>
+        <h1 className="max-w-[10ch] font-display text-[clamp(3.25rem,6.3vw,6.3rem)] leading-[.96] tracking-[-.055em] text-ink">I made you a <span className="italic text-rose">website.</span></h1>
+        <div className="mt-6 border-l-2 border-rose/50 pl-4">
+          <p className="font-display text-xl leading-snug text-ink sm:text-2xl">For Accountant</p>
+          <p className="mt-1 font-mono text-[11px] uppercase tracking-[.16em] text-sage">Emma Wangare</p>
+        </div>
+        <p className="mt-5 max-w-md text-sm leading-7 text-ink/65 sm:text-base">Because why not? A little encouragement, a few surprises, and some things I hope make you smile as the year unfolds.</p>
+        <div className="mt-7 flex flex-wrap items-center gap-3">
+          <button onClick={onContinue} className="group inline-flex items-center gap-4 rounded-full bg-ink px-6 py-4 text-sm font-semibold text-white shadow-lg shadow-ink/10 transition hover:-translate-y-1 hover:bg-[#35483e]">Come on in <ArrowRight size={17} className="transition group-hover:translate-x-1" /></button>
+          <span className="text-xs text-ink/40">No quiz. Definitely no homework.</span>
         </div>
       </div>
-      <div className="relative order-1 mx-auto flex h-[330px] w-full max-w-[440px] items-end justify-center lg:order-2 lg:h-[590px] lg:max-w-none">
-        <div className="absolute left-1/2 top-[8%] aspect-square w-[82%] -translate-x-1/2 rounded-full border border-[#c89b58]/35 bg-[#eee5d8]/60" />
-        <div className="drift absolute left-1/2 top-[2%] aspect-square w-[92%] -translate-x-1/2 rounded-full border border-dashed border-[#c89b58]/35" />
-        <div className="absolute right-[10%] top-[19%] text-3xl text-gold">✳</div><div className="absolute left-[9%] top-[39%] text-xl text-rose">✦</div>
-        <div className="floaty relative z-10 h-[97%] w-[86%]"><FlowerGirl /></div>
-        <div className="absolute bottom-[9%] right-0 z-10 rotate-3 rounded-2xl border border-[#e6d9c9] bg-white/90 px-5 py-3 shadow-xl shadow-[#5b4935]/10"><p className="font-mono text-[9px] uppercase tracking-[.16em] text-[#9a826b]">The 2027 edition</p><p className="mt-1 font-display text-lg italic text-ink">A little bloom for you.</p></div>
-        <div className="absolute left-0 top-[17%] -rotate-6 font-mono text-[9px] leading-5 tracking-[.12em] text-sage">MADE WITH<br />A LITTLE THOUGHT<br />AND TOO MUCH COFFEE</div>
+      <div className="relative order-1 mx-auto flex h-[275px] w-full max-w-[340px] items-end justify-center sm:h-[340px] sm:max-w-[400px] lg:order-2 lg:h-[540px] lg:max-w-[470px]">
+        <div className="absolute left-1/2 top-[7%] aspect-square w-[82%] -translate-x-1/2 rounded-full border border-[#c89b58]/35 bg-[#eee5d8]/60" />
+        <div className="drift absolute left-1/2 top-[1%] aspect-square w-[92%] -translate-x-1/2 rounded-full border border-dashed border-[#c89b58]/35" />
+        <div className="absolute right-[8%] top-[17%] text-2xl text-gold">✳</div>
+        <div className="absolute left-[7%] top-[39%] text-xl text-rose">✦</div>
+        <div className="floaty relative z-10 h-[96%] w-[84%]"><FlowerGirl /></div>
+        <div className="absolute bottom-[7%] right-0 z-10 rotate-2 rounded-2xl border border-[#e6d9c9] bg-white/95 px-4 py-3 shadow-xl shadow-[#5b4935]/10"><p className="font-mono text-[8px] uppercase tracking-[.14em] text-[#9a826b]">A little bloom</p><p className="mt-1 font-display text-base italic text-ink">Just for you.</p></div>
       </div>
     </div>
-    <div className="mx-auto flex max-w-6xl items-center justify-between border-t border-ink/10 pt-5 text-[9px] font-mono uppercase tracking-[.18em] text-ink/35"><span>01 / A SMALL HELLO</span><span>Made just because · 2027</span></div>
+    <div className="mx-auto mt-3 flex max-w-6xl items-center justify-between border-t border-ink/10 pt-4 text-[9px] font-mono uppercase tracking-[.16em] text-ink/35"><span>01 / A SMALL HELLO</span><span>Made just because · 2027</span></div>
   </motion.main>
 }
 
@@ -313,6 +316,7 @@ export default function App() {
   const go = (next) => { setPage(next); window.scrollTo({ top: 0, behavior: 'smooth' }) }
   return <div className="min-h-screen overflow-hidden bg-paper text-ink">
     <div className="grain pointer-events-none fixed inset-0 z-30 opacity-[.18]" />
+    <div aria-hidden="true" className="pointer-events-none fixed bottom-2 right-3 z-40 rounded bg-paper/65 px-2 py-1 font-mono text-[8px] uppercase tracking-[.12em] text-ink/25">Emma Wangare · made just for you</div>
     <Nav page={page} setPage={go}/>
     <AnimatePresence mode="wait">
       {page === 'home' && <Home key="home" onContinue={() => go('cards')}/>}
