@@ -71,6 +71,45 @@ function FlowerGirl() {
   )
 }
 
+
+function PandaWave() {
+  return <svg viewBox="0 0 260 250" className="h-full w-full" role="img" aria-label="A cheerful panda waving hello">
+    <ellipse cx="130" cy="231" rx="76" ry="10" fill="#26352f" opacity=".1"/>
+    <ellipse cx="130" cy="166" rx="76" ry="66" fill="#fffdf8" stroke="#26352f" strokeWidth="5"/>
+    <path d="M78 125c-23-21-21-53-3-62 21-10 42 17 37 42m70 20c23-21 21-53 3-62-21-10-42 17-37 42" fill="#26352f" stroke="#26352f" strokeWidth="5" strokeLinejoin="round"/>
+    <ellipse cx="130" cy="105" rx="78" ry="69" fill="#fffdf8" stroke="#26352f" strokeWidth="5"/>
+    <ellipse cx="94" cy="102" rx="20" ry="27" fill="#26352f" transform="rotate(25 94 102)"/>
+    <ellipse cx="166" cy="102" rx="20" ry="27" fill="#26352f" transform="rotate(-25 166 102)"/>
+    <circle cx="99" cy="103" r="5" fill="#fffdf8"/><circle cx="161" cy="103" r="5" fill="#fffdf8"/>
+    <ellipse cx="130" cy="126" rx="11" ry="8" fill="#26352f"/>
+    <path d="M130 134c-2 12-14 16-22 8m22-8c2 12 14 16 22 8" fill="none" stroke="#26352f" strokeWidth="4" strokeLinecap="round"/>
+    <ellipse cx="77" cy="132" rx="12" ry="7" fill="#e9a89a" opacity=".65"/><ellipse cx="183" cy="132" rx="12" ry="7" fill="#e9a89a" opacity=".65"/>
+    <path d="M86 174c-10 10-14 26-8 42m96-42c10 10 14 26 8 42" fill="none" stroke="#26352f" strokeWidth="5" strokeLinecap="round"/>
+    <path d="M97 185c20 12 46 12 66 0" fill="none" stroke="#d98778" strokeWidth="4" strokeLinecap="round"/>
+    <motion.g style={{ transformOrigin: '183px 176px' }} animate={{ rotate: [0, 22, -8, 22, 0] }} transition={{ duration: 1.15, repeat: Infinity, repeatDelay: .35, ease: 'easeInOut' }}>
+      <path d="M183 176c19-8 29-25 29-43" fill="none" stroke="#26352f" strokeWidth="17" strokeLinecap="round"/>
+      <circle cx="213" cy="128" r="13" fill="#26352f"/>
+      <path d="M207 118l-5-10m14 9 5-11m-1 21 12-3" fill="none" stroke="#26352f" strokeWidth="5" strokeLinecap="round"/>
+    </motion.g>
+    <path d="M70 56l-5-12m-7 23-12-4m161-7 5-12m7 23 12-4" stroke="#c89b58" strokeWidth="3" strokeLinecap="round"/>
+    <path d="M45 130l-8-5m177 5 8-5" stroke="#d98778" strokeWidth="3" strokeLinecap="round"/>
+  </svg>
+}
+
+function FirstVisitWelcome({ onClose }) {
+  return <motion.div className="fixed inset-0 z-[100] flex items-center justify-center bg-[#17231e]/55 px-4 py-6 backdrop-blur-sm" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} onClick={onClose}>
+    <motion.section role="dialog" aria-modal="true" aria-labelledby="welcome-title" onClick={event => event.stopPropagation()} initial={{ opacity: 0, y: 24, scale: .94 }} animate={{ opacity: 1, y: 0, scale: 1 }} exit={{ opacity: 0, y: 12, scale: .96 }} transition={{ type: 'spring', stiffness: 240, damping: 22 }} className="relative w-full max-w-md overflow-hidden rounded-[2rem] border border-[#e6d9c9] bg-[#fffdf8] px-7 pb-8 pt-7 text-center shadow-2xl sm:px-10">
+      <button onClick={onClose} aria-label="Close welcome message" className="absolute right-4 top-4 grid h-9 w-9 place-items-center rounded-full bg-[#f2eee5] text-ink/55 transition hover:bg-[#e8eee5] hover:text-ink"><span aria-hidden="true">×</span></button>
+      <div className="mx-auto h-44 w-52"><PandaWave /></div>
+      <p className="mt-1 font-mono text-[9px] uppercase tracking-[.2em] text-rose">A tiny welcome committee</p>
+      <h2 id="welcome-title" className="mt-3 font-display text-3xl leading-tight tracking-[-.03em] text-ink">Hi, Accountant <span className="italic text-rose">(Emma)!</span></h2>
+      <p className="mt-3 text-sm leading-7 text-ink/65">Welcome to this little space, created just for you. Not because you are special or anything… <span className="font-semibold text-ink">because you are amazing.</span></p>
+      <p className="mt-2 font-display text-base italic text-sage">The panda insisted on saying hello first.</p>
+      <button onClick={onClose} className="mt-6 inline-flex items-center gap-3 rounded-full bg-ink px-7 py-3.5 text-sm font-semibold text-white shadow-lg shadow-ink/10 transition hover:-translate-y-0.5 hover:bg-[#35483e]">Okay, let’s go <ArrowRight size={16}/></button>
+    </motion.section>
+  </motion.div>
+}
+
 function Nav({ page, setPage }) {
   const links = [{ id: 'home', label: 'Hello' }, { id: 'cards', label: 'Nudges' }, { id: 'gifts', label: 'Gifts' }, { id: 'letter', label: 'Note' }]
   return <header className="relative z-20 flex items-center justify-between border-b border-[#35423a]/10 px-5 py-5 sm:px-10 lg:px-16">
@@ -313,11 +352,22 @@ function Letter({ onBack }) {
 
 export default function App() {
   const [page, setPage] = useState('home')
+  const [welcomeOpen, setWelcomeOpen] = useState(false)
+  useEffect(() => {
+    const key = 'accountant-welcome-seen-v1'
+    try {
+      if (!window.localStorage.getItem(key)) {
+        window.localStorage.setItem(key, 'yes')
+        setWelcomeOpen(true)
+      }
+    } catch { setWelcomeOpen(true) }
+  }, [])
   const go = (next) => { setPage(next); window.scrollTo({ top: 0, behavior: 'smooth' }) }
   return <div className="min-h-screen overflow-hidden bg-paper text-ink">
     <div className="grain pointer-events-none fixed inset-0 z-30 opacity-[.18]" />
     <div aria-hidden="true" className="pointer-events-none fixed bottom-2 right-3 z-40 rounded bg-paper/65 px-2 py-1 font-mono text-[8px] uppercase tracking-[.12em] text-ink/25">Emma Wangare · made just for you</div>
     <Nav page={page} setPage={go}/>
+    <AnimatePresence>{welcomeOpen && <FirstVisitWelcome onClose={() => setWelcomeOpen(false)}/>}</AnimatePresence>
     <AnimatePresence mode="wait">
       {page === 'home' && <Home key="home" onContinue={() => go('cards')}/>}
       {page === 'cards' && <Cards key="cards" onBack={() => go('home')} onOpenNote={() => go('gifts')}/>}
