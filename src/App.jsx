@@ -1,4 +1,4 @@
-import { useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { AnimatePresence, motion } from 'framer-motion'
 import { ArrowDown, ArrowLeft, ArrowRight, ArrowUpRight, Flower2, Heart, Sparkles, Star, WandSparkles } from 'lucide-react'
 
@@ -138,6 +138,70 @@ function Cards({ onBack, onOpenNote }) {
   </motion.main>
 }
 
+
+const letterParagraphs = [
+  'I think the story of this nickname deserves a place here. I remember you telling me that you wanted to become an accountant. Somehow, “Accountant” became the name I started calling you — and, rather amusingly, it caught on beyond that first conversation. It stayed because it always takes me back to that little glimpse of a goal you had for yourself.',
+  'So, Accountant, I genuinely hope you get there. I hope you keep working towards the things you once pictured for yourself, and that one day you get to look back and feel proud of how far you have come. The path may change as you learn more about yourself and the world, and that is perfectly alright. Whatever you decide to pursue, I am rooting for you. I hope you give your goals a real chance and do not quietly talk yourself out of them.',
+  'While you are building that future, I hope you also choose a practical skill and learn it properly. Digital marketing, graphic design, video editing, web design, coding, photography or data analysis are all worth exploring. Pick one that genuinely interests you, find a good beginner course, practise consistently and make real things with what you learn. Design a poster. Build a simple website. Edit a short video. Create a small campaign. Keep your best work and let it grow into a portfolio. You do not have to master everything; start with one skill and give it time.',
+  'And please do not be afraid of getting things wrong. Try, make mistakes, ask questions, learn what did not work and try again. You are allowed to be a beginner. You do not need to have everything figured out before taking the first step. Some of the things you will be proudest of may begin with an attempt that did not go quite to plan.',
+  'Keep your mind active, too. Welcome people who challenge your thinking respectfully. Ask why, listen to different perspectives, check the facts and be willing to change your mind when you learn something better. At the same time, keep your own judgement. Be kind, but do not feel obliged to agree with everyone or make everybody happy. You can have a good heart and still have firm convictions.',
+  'And here is something I hope you carry with you: do not assume that everyone you meet has good intentions, but do not go through life believing everyone is against you either. Be observant. Let people earn your trust through consistent actions, not just sweet words. Notice whether their actions match what they say. You do not owe anyone instant access to your time, private information, money, body or decisions. If something feels off, pause, create some distance and speak to someone you trust. You are allowed to say no without writing an essay to justify it.',
+  'When it comes to important decisions, especially those involving relationships, pressure or your wellbeing, give yourself time. You do not have to decide because someone is impatient, persuasive or making you feel guilty. Ask questions. Check information independently. Think about the possible consequences, and remember that a person who respects you will also respect your boundaries. Take your health seriously too: never let anyone pressure you into physical intimacy or make you feel awkward for wanting honest conversations about consent, protection and sexual health. Your wellbeing is not something to gamble with, and seeking reliable health advice is a sign of good judgement, not embarrassment.',
+  'Most of all, remember to enjoy being alive while you are busy building a life. Laugh often. Try something simply because it looks interesting. Find a new favourite song, make something with your hands, visit somewhere different, spend time with good people and take care of yourself. Not every worthwhile moment needs to become an achievement.',
+  'I hope this year brings you the courage to begin, the discipline to keep going, the wisdom to choose well and the happiness to enjoy the journey. May the goals that matter to you move a little closer, one honest effort at a time.'
+]
+
+function ReadingText() {
+  const [activeWord, setActiveWord] = useState(0)
+  const [playing, setPlaying] = useState(true)
+  const wordRefs = useRef([])
+  const wordsByParagraph = letterParagraphs.map(paragraph => paragraph.split(/(\\s+)/))
+  const totalWords = wordsByParagraph.reduce((total, parts) => total + parts.filter(part => part.trim()).length, 0)
+
+  useEffect(() => {
+    if (!playing) return
+    const timer = window.setInterval(() => {
+      setActiveWord(current => {
+        if (current >= totalWords - 1) {
+          setPlaying(false)
+          return current
+        }
+        return current + 1
+      })
+    }, 420)
+    return () => window.clearInterval(timer)
+  }, [playing, totalWords])
+
+  useEffect(() => {
+    const node = wordRefs.current[activeWord]
+    if (!playing || !node) return
+    const rect = node.getBoundingClientRect()
+    if (rect.bottom > window.innerHeight - 145 || rect.top < 115) {
+      node.scrollIntoView({ behavior: 'smooth', block: 'center' })
+    }
+  }, [activeWord, playing])
+
+  let wordIndex = 0
+  return <div>
+    <div className="mb-7 flex flex-wrap items-center justify-between gap-3 rounded-xl border border-ink/10 bg-[#f7f3eb] px-4 py-3">
+      <div><p className="font-mono text-[9px] uppercase tracking-[.16em] text-rose">A little like song lyrics</p><p className="mt-1 text-xs text-ink/55">The words follow along. You can pause or replay them.</p></div>
+      <div className="flex gap-2">
+        <button onClick={() => setPlaying(value => !value)} className="rounded-full bg-ink px-4 py-2 text-xs font-semibold text-white">{playing ? 'Pause' : activeWord >= totalWords - 1 ? 'Play again' : 'Resume'}</button>
+        <button onClick={() => { setActiveWord(0); setPlaying(true) }} className="rounded-full border border-ink/20 px-4 py-2 text-xs text-ink">Restart</button>
+      </div>
+    </div>
+    <div className="space-y-6 font-display text-[16px] leading-[1.95] text-ink/80 sm:text-[18px]">
+      {wordsByParagraph.map((parts, paragraphIndex) => <p key={paragraphIndex}>{parts.map((part, partIndex) => {
+        if (!part.trim()) return part
+        const index = wordIndex++
+        const isActive = index === activeWord
+        const isPast = index < activeWord
+        return <span key={partIndex} ref={node => { wordRefs.current[index] = node }} className={`rounded-[3px] transition-colors duration-150 ${isActive ? 'bg-[#f1d48b] text-[#26352f] shadow-[0_0_0_2px_#f1d48b]' : isPast ? 'text-ink/85' : 'text-ink/55'}`}>{part}</span>
+      })}</p>)}
+    </div>
+  </div>
+}
+
 function Letter({ onBack }) {
   return <motion.main initial={{ opacity: 0, y: 12 }} animate={{ opacity: 1, y: 0 }} className="px-5 pb-20 pt-10 sm:px-10 lg:px-16">
     <div className="mx-auto max-w-5xl">
@@ -146,15 +210,7 @@ function Letter({ onBack }) {
         <aside className="lg:sticky lg:top-10 lg:self-start"><p className="font-mono text-[10px] uppercase tracking-[.2em] text-rose">A note, just because</p><div className="mt-5 font-display text-[8rem] leading-[.8] text-gold">“</div><h2 className="mt-4 font-display text-5xl leading-[.98] tracking-[-.05em] text-ink">For the year ahead, Accountant.</h2><p className="mt-5 text-xs leading-6 text-ink/45">A few hopes, a little encouragement, and a reminder that someone is cheering you on.</p></aside>
         <article className="relative rounded-[1.7rem] border border-[#e6ddd0] bg-[#fffdf8] px-7 py-9 shadow-[0_25px_70px_-45px_rgba(38,53,47,.3)] sm:px-12 sm:py-14">
           <div className="mb-9 flex items-center justify-between border-b border-ink/10 pb-5"><span className="font-mono text-[9px] tracking-[.18em] text-rose">A NOTE FOR ACCOUNTANT</span><Flower2 size={19} className="text-sage"/></div>
-          <div className="space-y-6 font-display text-[16px] leading-[1.95] text-ink/80 sm:text-[18px]">
-            <p>I think the story of this nickname deserves a place here. I remember you telling me that you wanted to become an accountant. Somehow, “Accountant” became the name I started calling you — and, rather amusingly, it caught on beyond that first conversation. It stayed because it always takes me back to that little glimpse of a goal you had for yourself.</p>
-            <p>So, Accountant, I genuinely hope you get there. I hope you keep working towards the things you once pictured for yourself, and that one day you get to look back and feel proud of how far you have come. The path may change as you learn more about yourself and the world, and that is perfectly alright. Whatever you decide to pursue, I am rooting for you. I hope you give your goals a real chance and do not quietly talk yourself out of them.</p>
-            <p>While you are building that future, I hope you also choose a practical skill and learn it properly. Digital marketing, graphic design, video editing, web design, coding, photography or data analysis are all worth exploring. Pick one that genuinely interests you, find a good beginner course, practise consistently and make real things with what you learn. Design a poster. Build a simple website. Edit a short video. Create a small campaign. Keep your best work and let it grow into a portfolio. You do not have to master everything; start with one skill and give it time.</p>
-            <p>And please do not be afraid of getting things wrong. Try, make mistakes, ask questions, learn what did not work and try again. You are allowed to be a beginner. You do not need to have everything figured out before taking the first step. Some of the things you will be proudest of may begin with an attempt that did not go quite to plan.</p>
-            <p>Keep your mind active, too. Welcome people who challenge your thinking respectfully. Ask why, listen to different perspectives, check the facts and be willing to change your mind when you learn something better. At the same time, keep your own judgement. Be kind, but do not feel obliged to agree with everyone or make everybody happy. You can have a good heart and still have firm convictions.</p>
-            <p>Most of all, remember to enjoy being alive while you are busy building a life. Laugh often. Try something simply because it looks interesting. Find a new favourite song, make something with your hands, visit somewhere different, spend time with good people and take care of yourself. Not every worthwhile moment needs to become an achievement.</p>
-            <p>I hope this year brings you the courage to begin, the discipline to keep going, the wisdom to choose well and the happiness to enjoy the journey. May the goals that matter to you move a little closer, one honest effort at a time.</p>
-          </div>
+          <ReadingText/>
           <div className="mt-10 border-t border-ink/10 pt-7"><p className="font-display text-2xl italic text-rose">Happy New Year, Accountant.</p><p className="mt-3 font-display text-lg italic text-ink/75">I am rooting for you. Go give those dreams a chance.</p><p className="mt-2 text-xs text-ink/45">May 2027 be a year you remember with a smile.</p></div>
         </article>
       </div>
