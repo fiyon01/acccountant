@@ -72,7 +72,7 @@ function FlowerGirl() {
 }
 
 function Nav({ page, setPage }) {
-  const links = [{ id: 'home', label: 'The hello' }, { id: 'cards', label: 'Little nudges' }, { id: 'gifts', label: 'Little gifts' }, { id: 'letter', label: 'A note' }]
+  const links = [{ id: 'home', label: 'Hello' }, { id: 'cards', label: 'Nudges' }, { id: 'gifts', label: 'Gifts' }, { id: 'letter', label: 'Note' }]
   return <header className="relative z-20 flex items-center justify-between border-b border-[#35423a]/10 px-5 py-5 sm:px-10 lg:px-16">
     <button onClick={() => setPage('home')} className="flex items-center gap-2 font-display text-xl italic text-ink"><Flower2 size={19} className="text-rose" /> just because<span className="text-rose">.</span></button>
     <nav className="flex items-center gap-1 sm:gap-3">{links.map(link => <button key={link.id} onClick={() => setPage(link.id)} className={`rounded-full px-3 py-2 text-xs transition sm:px-4 sm:text-sm ${page === link.id ? 'bg-ink text-white' : 'text-ink/65 hover:bg-[#eae5dc] hover:text-ink'}`}>{link.label}</button>)}</nav>
@@ -133,7 +133,7 @@ function Cards({ onBack, onOpenNote }) {
       <div className="mb-10 grid gap-5 md:grid-cols-[1fr_.7fr] md:items-end"><div><p className="font-mono text-[10px] uppercase tracking-[.2em] text-rose">A few things worth carrying</p><h2 className="mt-4 font-display text-5xl leading-[.98] tracking-[-.05em] text-ink sm:text-6xl">Three little nudges.<br/><span className="italic text-sage">Your kind of year.</span></h2></div><p className="max-w-sm text-sm leading-7 text-ink/60">Turn each card over. No hidden tests, no life rules — just a few ideas that might make the year more interesting.</p></div>
       <div className="grid gap-5 md:grid-cols-2 xl:grid-cols-3">{cards.map((card, i) => <FlipCard key={card.number} card={card} index={i} flipped={flipped.includes(i)} onFlip={() => toggle(i)} />)}</div>
       <div className="mt-10 flex items-center justify-center gap-2 text-center font-display text-base italic text-ink/50"><Star size={14} className="text-gold"/> Take what speaks to you. Leave what doesn't. <Star size={14} className="text-gold"/></div>
-      <div className="mt-10 flex justify-end"><button onClick={onOpenNote} className="inline-flex items-center gap-3 rounded-full bg-ink px-6 py-4 text-sm font-semibold text-white transition hover:-translate-y-1">There's a note for you <ArrowRight size={16}/></button></div>
+      <div className="mt-10 flex justify-end"><button onClick={onOpenNote} className="inline-flex items-center gap-3 rounded-full bg-ink px-6 py-4 text-sm font-semibold text-white transition hover:-translate-y-1">A few gifts are waiting <ArrowRight size={16}/></button></div>
     </div>
   </motion.main>
 }
